@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Reports - CyberIDPS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-chart-bar"></i> Reports & Statistics</h1>
+    <p>Comprehensive summary of security system activity</p>
+</div>
+
+<!-- Summary KPIs -->
+<div class="kpi-grid kpi-6">
+    <div class="kpi-card kpi-mini">
+        <div class="kpi-icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="kpi-info">
+            <span class="kpi-value">{{ summary.total_threats.count if summary.total_threats else 0 }}</span>
+            <span class="kpi-label">Threats</span>
+        </div>
+    </div>
+    <div class="kpi-card kpi-mini">
+        <div class="kpi-icon"><i class="fas fa-ban"></i></div>
+        <div class="kpi-info">
+            <span class="kpi-value">{{ summary.total_blocked.count if summary.total_blocked else 0 }}</span>
+            <span class="kpi-label">Blocked</span>
+        </div>
+    </div>
+    <div class="kpi-card kpi-mini">
+        <div class="kpi-icon"><i class="fas fa-code"></i></div>
+        <div class="kpi-info">
+            <span class="kpi-value">{{ summary.total_payloads.count if summary.total_payloads else 0 }}</span>
+            <span class="kpi-label">Payload Scans</span>
+        </div>
+    </div>
+    <div class="kpi-card kpi-mini">
+        <div class="kpi-icon"><i class="fas fa-link"></i></div>
+        <div class="kpi-info">
+            <span class="kpi-value">{{ summary.total_links.count if summary.total_links else 0 }}</span>
+            <span class="kpi-label">Link Scans</span>
+        </div>
+    </div>
+    <div class="kpi-card kpi-mini">
+        <div class="kpi-icon"><i class="fas fa-file"></i></div>
+        <div class="kpi-info">
+            <span class="kpi-value">{{ summary.total_files.count if summary.total_files else 0 }}</span>
+            <span class="kpi-label">File Scans</span>
+        </div>
+    </div>
+    <div class="kpi-card kpi-mini">
+        <div class="kpi-icon"><i class="fas fa-clipboard"></i></div>
+        <div class="kpi-info">
+            <span class="kpi-value">{{ summary.total_incidents.count if summary.total_incidents else 0 }}</span>
+            <span class="kpi-label">SOC Incidents</span>
+        </div>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="charts-grid">
+    <div class="chart-card">
+        <div class="chart-header">
+            <h3><i class="fas fa-chart-line"></i> Threats Last 7 Days</h3>
+        </div>
+        <div class="chart-body">
+            <canvas id="dailyThreatsChart"></canvas>
+        </div>
+    </div>
+    <div class="chart-card">
+        <div class="chart-header">
+            <h3><i class="fas fa-crosshairs"></i> Top Attacking IPs</h3>
+        </div>
+        <div class="chart-body">
+            <canvas id="topIPsChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Top Attacking IPs Table -->
+<div class="card">
+    <div class="card-header">
+        <h3><i class="fas fa-network-wired"></i> Top Attacking IPs</h3>
+    </div>
+    <div class="card-body table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>IP Address</th>
+                    <th>Attack Count</th>
+                    <th>Max Severity</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ip in top_ips %}
+                <tr>
+                    <td><span class="rank-badge">{{ loop.index }}</span></td>
+                    <td><code>{{ ip.source_ip }}</code></td>
+                    <td><strong>{{ ip.count }}</strong></td>
+                    <td><span class="severity-badge badge-{{ ip.max_severity }}">{{ ip.max_severity }}</span></td>
+                    <td>
+                        <button class="btn-action btn-block" onclick="blockIP('{{ ip.source_ip }}')" title="Block">
+                            <i class="fas fa-ban"></i>
+                        </button>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty-table"><i class="fas fa-inbox"></i> No data found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+    const dailyData = {{ daily_threats | tojson }};
+    const topIPsData = {{ top_ips | tojson }};
+    initReportCharts(dailyData, topIPsData);
+</script>
+{% endblock %}
