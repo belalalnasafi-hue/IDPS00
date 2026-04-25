@@ -1,0 +1,43 @@
+﻿python : Traceback (most recent call last):
+At line:1 char:2
++  python models\train_models.py 2>&1 | Tee-Object -FilePath training_l ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\my computer\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local
+-packages\Python312\site-packages\sklearn\__check_build\__init__.py", line 45, in <module>
+    from ._check_build import check_build  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: DLL load failed while importing _check_build: An Application Control policy has blocked this file.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\my 
+computer\OneDrive\Desktop\DATASET\jules_session_13275962769494534305_ids-analysis-report-13275962769494534305 
+(1)\models\train_models.py", line 20, in <module>
+    from sklearn.ensemble import IsolationForest
+  File "C:\Users\my computer\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local
+-packages\Python312\site-packages\sklearn\__init__.py", line 79, in <module>
+    from . import (
+  File "C:\Users\my computer\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local
+-packages\Python312\site-packages\sklearn\__check_build\__init__.py", line 47, in <module>
+    raise_build_error(e)
+  File "C:\Users\my computer\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local
+-packages\Python312\site-packages\sklearn\__check_build\__init__.py", line 31, in raise_build_error
+    raise ImportError("""%s
+ImportError: DLL load failed while importing _check_build: An Application Control policy has blocked this file.
+___________________________________________________________________________
+Contents of C:\Users\my computer\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\l
+ocal-packages\Python312\site-packages\sklearn\__check_build:
+_check_build.cp312-win_amd64.pyd__init__.py               __pycache__
+___________________________________________________________________________
+It seems that scikit-learn has not been built correctly.
+
+If you have installed scikit-learn from source, please do not forget
+to build the package before using it: run `python setup.py install` or
+`make` in the source directory.
+
+If you have used an installer, please check that it is suited for your
+Python version, your operating system and your platform.

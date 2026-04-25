@@ -1,0 +1,11 @@
+=== NFStream Test ===
+NFStream NOT available: No module named 'nfstream'
+
+=== PyShark Test ===
+PyShark imported OK
+PyShark test error: name 'wifi_iface' is not defined
+Traceback (most recent call last):
+  File "D:\jules_session_13275962769494534305_ids-analysis-report-13275962769494534305 (1)\test_capture.py", line 99, in <module>
+    chosen_pyshark = wifi_iface or first_iface or 'Wi-Fi'
+                     ^^^^^^^^^^
+NameError: name 'wifi_iface' is not defined

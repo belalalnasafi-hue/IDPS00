@@ -1,0 +1,21 @@
+Python: 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]
+NFStream: AVAILABLE
+PyShark: AVAILABLE
+Wireshark tshark: FOUND
+Interfaces:
+1. \Device\NPF_{B700C2B3-F006-4EF6-9C88-2005A96B26E0} (â€ڈâ€ڈط§ظ„ط§طھطµط§ظ„ ط§ظ„ظ…ط­ظ„ظٹ* 10)
+2. \Device\NPF_{51F9419F-FD75-4472-AB20-ADF557B941C5} (â€ڈâ€ڈط§ظ„ط§طھطµط§ظ„ ط§ظ„ظ…ط­ظ„ظٹ* 9)
+3. \Device\NPF_{0CD1551A-6D83-48FB-BC67-FD505FBB0451} (â€ڈâ€ڈط§ظ„ط§طھطµط§ظ„ ط§ظ„ظ…ط­ظ„ظٹ* 8)
+4. \Device\NPF_{2BD0B068-CF06-4A57-AE56-62FD7ECC776D} (â€ڈâ€ڈط§طھطµط§ظ„ ط§ظ„ط´ط¨ظƒط© Bluetooth)
+5. \Device\NPF_{9A01E341-2684-4779-9BB2-8D916EF900B7} (â€ڈâ€ڈط´ط¨ظƒط© Wi-Fi)
+6. \Device\NPF_{E5E2EA96-B3D7-426F-A965-80096F1270CD} (VMware Network Adapter VMnet8)
+7. \Device\NPF_{D3BB7525-5520-465D-9DAE-30C94BB10569} (VMware Network Adapter VMnet1)
+8. \Device\NPF_{DC1E66F3-F838-4DF4-8F87-E65144FC782C} (â€ڈâ€ڈط§ظ„ط§طھطµط§ظ„ ط§ظ„ظ…ط­ظ„ظٹ* 1)
+9. \Device\NPF_{A7F52C8D-2E2F-4A1C-811B-2E076FA6A6FF} (â€ڈâ€ڈEthernet 4)
+10. \Device\NPF_Loopback (Adapter for loopback traffic capture)
+11. \Device\NPF_{B12F4995-3D41-4A06-AE53-FEF4F4CDE9B8} (â€ڈâ€ڈEthernet 2)
+12. \Device\NPF_{75E9DAA8-1FA3-423C-8D26-65EE5B917605} (â€ڈâ€ڈEthernet)
+13. \\.\USBPcap1 (USBPcap1)
+14. etwdump (Event Tracing for Windows (ETW) reader)
+
+Npcap: FOUND
